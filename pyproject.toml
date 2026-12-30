@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "milyar1"
+version = "0.1.0"
+description = "Offline catalog and reproducible experiments for billion-digit prime candidates"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name="Milyar1 contributors"}]
+[project.urls]
+Repository = "https://github.com/korhancosanergun/milyar1"
+[project.scripts]
+milyar1 = "milyar1.cli:main"
+[tool.setuptools]
+packages = ["milyar1"]
+[tool.setuptools.package-data]
+milyar1 = ["candidates.csv","*.cu"]
