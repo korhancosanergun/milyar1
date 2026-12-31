@@ -1,6 +1,8 @@
 # MİLYAR-1 · A billion-digit prime candidate catalog
 
-[**Türkçe**](README.tr.md) · [Download all 2,702 candidates](https://github.com/korhancosanergun/milyar1/releases/download/v0.1.0/candidates.csv) · [Releases](https://github.com/korhancosanergun/milyar1/releases) · [GPU experiments](docs/GPU.md)
+[**Türkçe**](README.tr.md) · [Download all 2,702 candidates](https://github.com/korhancosanergun/milyar1/releases/download/v0.2.0/candidates.csv) · [Releases](https://github.com/korhancosanergun/milyar1/releases) · [GPU experiments](docs/GPU.md)
+
+**v0.2.0 · [Experimental GPU continuation](docs/PLUS.md)** for one separate binary candidate. The billion-digit catalog is unchanged.
 
 Explore the first 100,000 integers **strictly above the smallest billion-digit integer**, in descending order. Each row represents one number without asking you to download a billion digits.
 
@@ -26,7 +28,7 @@ python3 -m milyar1 show 1
 python3 -m milyar1 list --limit 3
 ```
 
-To install the command in a virtual environment, run `python3 -m pip install .` or install the downloaded wheel with `python3 -m pip install milyar1-0.1.0-py3-none-any.whl`. No runtime dependencies for catalog operations. The wheel includes the CSV and CUDA source. Use the source archive for C++, Rust and Lean.
+To install the command in a virtual environment, run `python3 -m pip install .` or install the downloaded wheel with `python3 -m pip install milyar1-0.2.0-py3-none-any.whl`. No runtime dependencies for catalog operations. The wheel includes the CSV and CUDA source. Use the source archive for C++, Rust and Lean.
 
 ```csv
 rank,exponent,offset,status

@@ -1,6 +1,8 @@
 # MİLYAR-1 · Bir milyar basamaklı asal adayları
 
-[English](README.md) · [2.702 adayın tamamını indir](https://github.com/korhancosanergun/milyar1/releases/download/v0.1.0/candidates.csv) · [Sürümler](https://github.com/korhancosanergun/milyar1/releases)
+[English](README.md) · [2.702 adayın tamamını indir](https://github.com/korhancosanergun/milyar1/releases/download/v0.2.0/candidates.csv) · [Sürümler](https://github.com/korhancosanergun/milyar1/releases)
+
+**v0.2.0 · [Deneysel GPU modülü](docs/PLUS.md)** ayrı bir ikili aday içindir. Bir milyar basamaklı aday listesi değişmedi.
 
 En küçük bir milyar basamaklı sayı **10^999999999**. Bu sayıya 100.000 ekleyip her seferinde bir azaltarak +1 dahil toplam 100.000 sayıyı taradık. Her adayın bir milyar rakamını yazmak yerine yalnızca üs ve eklenen sayıyı saklıyoruz.
 

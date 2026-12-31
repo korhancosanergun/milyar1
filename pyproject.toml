@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "milyar1"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline catalog and reproducible experiments for billion-digit prime candidates"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,3 +18,6 @@ milyar1 = "milyar1.cli:main"
 packages = ["milyar1"]
 [tool.setuptools.package-data]
 milyar1 = ["candidates.csv","*.cu"]
+
+[project.optional-dependencies]
+plus = ["numpy", "gmpy2>=2.2", "cupy-cuda12x>=13,<14"]
