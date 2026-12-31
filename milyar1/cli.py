@@ -9,7 +9,7 @@ def main():
         prog="milyar1",
         description="Billion-digit candidate catalog (not proven primes)",
     )
-    parser.add_argument("--version", action="version", version="%(prog)s 0.2.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.3.0")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("verify", help="Validate the shipped CSV, not primality")
     ls = sub.add_parser("list", help="Print a CSV subset using 1-based ranks")

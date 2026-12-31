@@ -1,0 +1,20 @@
+#![dialect(Rust)]
+
+// Scalar model of PLUS FAST, after rounding. Keep the high/low split:
+// multiplying the full high coefficient by K can overflow i64.
+fn fold(low: i64, high: i64, incoming: i64) -> (i64, i64) {
+    let v = low - 25599360 * (high & 4095) + incoming;
+    let q = (v + 2048) >> 12;
+    (v - q * 4096, q - 25599360 * (high >> 12))
+}
+
+fn main() {
+    for h in [-60000000000000i64, -4097, -4096, -1, 0, 1, 4095, 4096, 60000000000000] {
+        for l in [-60000000000000i64, -2049, -2048, 0, 2047, 2048, 60000000000000] {
+            for c in [-400000000000000000i64, 0, 400000000000000000] {
+                let (digit, carry) = fold(l, h, c);
+                println!("{} {}", digit, carry);
+            }
+        }
+    }
+}

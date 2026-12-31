@@ -1,6 +1,8 @@
 # MİLYAR-1 · Bir milyar basamaklı asal adayları
 
-[English](README.md) · [2.702 adayın tamamını indir](https://github.com/korhancosanergun/milyar1/releases/download/v0.2.0/candidates.csv) · [Sürümler](https://github.com/korhancosanergun/milyar1/releases)
+[English](README.md) · [2.702 adayın tamamını indir](https://github.com/korhancosanergun/milyar1/releases/download/v0.3.0/candidates.csv) · [Sürümler](https://github.com/korhancosanergun/milyar1/releases)
+
+**v0.3.0 · [Deneysel Rattle hedefi ve Z3 modeli](verification/README.md)** · Kaynak ZIP paketindedir. Rattle derlemesi henüz sınanmadı.
 
 **v0.2.0 · [Deneysel GPU modülü](docs/PLUS.md)** ayrı bir ikili aday içindir. Bir milyar basamaklı aday listesi değişmedi.
 
