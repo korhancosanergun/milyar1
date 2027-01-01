@@ -1,3 +1,4 @@
+mod parallel;
 use std::{env, mem::MaybeUninit, time::Instant};
 #[repr(C)]
 struct Z {
@@ -116,12 +117,26 @@ fn save(path: &Path, tag: &str, left: usize, r: &Z) {
     .sync_all()
     .unwrap();
 }
-fn prp(e: u64, k: u64, path: &Path, budget: usize) {
-    assert!((1..=999999999).contains(&e) && k <= 100000 && k % 2 == 1);
-    let n = Z::candidate(e, k);
-    let exp = Z::candidate(e, k - 1);
+fn prp(e: u64, k: u64, path: &Path, budget: usize, threads: usize, base: u64) {
+    assert!((1..=3).contains(&threads));
+    assert!((1..=999999999).contains(&e) && k <= 999999 && k % 2 == 1);
+    let make = |offset| {
+        let mut z = Z::new();
+        unsafe {
+            __gmpz_ui_pow_ui(&mut z, base, e);
+            let p = &raw mut z;
+            __gmpz_add_ui(p, p, offset);
+        }
+        z
+    };
+    let n = make(k);
+    let exp = make(k - 1);
     let bits = unsafe { __gmpz_sizeinbase(&exp, 2) };
-    let tag = format!("v1-3-{e}-{k}");
+    let tag = if base == 10 {
+        format!("v1-3-{e}-{k}")
+    } else {
+        format!("v1-3-bin-{e}-{k}")
+    };
     let (mut left, mut r) = if path.try_exists().unwrap() {
         let s = fs::read_to_string(path).unwrap();
         let (data, h) = s.trim_end().rsplit_once(':').unwrap();
@@ -137,7 +152,7 @@ fn prp(e: u64, k: u64, path: &Path, budget: usize) {
     };
     for _ in 0..budget.min(left) {
         left -= 1;
-        r = r.step(&n);
+        r = parallel::step(&r, &n, threads);
         unsafe {
             if __gmpz_tstbit(&exp, left as u64) != 0 {
                 let mut t = Z::new();
@@ -163,14 +178,18 @@ fn main() {
     let a: Vec<_> = env::args().collect();
     match a.get(1).map(String::as_str) {
         Some("bench") if a.len() == 3 => bench(a[2].parse().unwrap()),
-        Some("prp") if a.len() == 6 => prp(
+        Some("prp" | "prp2") if (6..=7).contains(&a.len()) => prp(
             a[2].parse().unwrap(),
             a[3].parse().unwrap(),
             Path::new(&a[4]),
             a[5].parse().unwrap(),
+            a.get(6).map_or(1, |v| v.parse().unwrap()),
+            if a[1] == "prp2" { 2 } else { 10 },
         ),
         _ => {
-            eprintln!("bench digits | prp exponent odd_offset checkpoint bit_budget");
+            eprintln!(
+                "bench digits | prp/prp2 exponent odd_offset checkpoint bit_budget [threads:1..3]"
+            );
             std::process::exit(2)
         }
     }

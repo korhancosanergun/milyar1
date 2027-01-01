@@ -1,5 +1,7 @@
 # MİLYAR-1 · A billion-digit prime candidate catalog
 
+[Experimental parallel Rust/GMP engine: build and test](native/PARALLEL.md)
+
 [**Türkçe**](README.tr.md) · [Download all 2,702 candidates](https://github.com/korhancosanergun/milyar1/releases/download/v0.3.0/candidates.csv) · [Releases](https://github.com/korhancosanergun/milyar1/releases) · [GPU experiments](docs/GPU.md)
 
 **v0.3.0 · [Experimental Rattle target and Z3 model](verification/README.md)** · Source ZIP only. Rattle compilation pending.
